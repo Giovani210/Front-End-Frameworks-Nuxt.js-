@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Tarefas - 4.7 Nuxt.js</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✅ Minha Lista de Tarefas</h1>
+      <p id="resumo">0 tarefas • 0 concluídas • 0 pendentes</p>
+      <div class="barra"><div id="progresso"></div></div>
+      <button id="btnLembrete" onclick="pedirPermissaoLembrete()">🔔 Ativar Lembretes</button>
+      <p id="lembreteAtivo" class="lembrete-on" style="display:none;">🔔 Lembretes ativados! Vou te avisar na hora da tarefa.</p>
+    </header>
+
+    <!-- ADICIONAR TAREFA + CALENDÁRIO -->
+    <div class="form">
+      <input id="novaTarefa" type="text" placeholder="O que você precisa fazer? Ex: Estudar Nuxt.js">
+      <input id="descricao" type="text" placeholder="Descrição (opcional)">
+      <select id="categoria">
+        <option value="Estudo">📚 Estudo</option>
+        <option value="Trabalho">💼 Trabalho</option>
+        <option value="Pessoal">🏠 Pessoal</option>
+        <option value="Saúde">💪 Saúde</option>
+        <option value="Lazer">🎮 Lazer</option>
+      </select>
+      <select id="prioridade">
+        <option value="Alta">🔴 Alta Prioridade</option>
+        <option value="Média" selected>🟡 Média Prioridade</option>
+        <option value="Baixa">🟢 Baixa Prioridade</option>
+      </select>
+      <label>📅 Calendário:</label>
+      <input id="data" type="date">
+      <input id="hora" type="time">
+      <label class="check-lembrete"><input id="comLembrete" type="checkbox"> 🔔 Me enviar lembrete para fazer ela</label>
+      <button class="btn-add" onclick="adicionarTarefa()">+ Adicionar Tarefa</button>
+    </div>
+
+    <!-- BUSCAR -->
+    <div class="busca-area">
+      <input id="busca" type="text" placeholder="🔍 Buscar tarefa... Ex: Estudar" oninput="mostrarTarefas()">
+    </div>
+
+    <!-- FILTRAR POR STATUS -->
+    <div class="filtros">
+      <p><strong>Filtrar por Status:</strong></p>
+      <button class="ativo" onclick="mudarFiltroStatus('todas', this)">Todas</button>
+      <button onclick="mudarFiltroStatus('pendentes', this)">Pendentes</button>
+      <button onclick="mudarFiltroStatus('concluidas', this)">Concluídas</button>
+      <button onclick="mudarFiltroStatus('alta', this)">🔴 Alta Prioridade</button>
+      <button onclick="mudarFiltroStatus('media', this)">🟡 Média Prioridade</button>
+      <button onclick="mudarFiltroStatus('baixa', this)">🟢 Baixa Prioridade</button>
+    </div>
+
+    <!-- FILTRAR POR CATEGORIA -->
+    <div class="filtros">
+      <p><strong>Filtrar por Categoria:</strong></p>
+      <button class="ativo" onclick="mudarFiltroCategoria('todas', this)">Todas</button>
+      <button onclick="mudarFiltroCategoria('Estudo', this)">📚 Estudo</button>
+      <button onclick="mudarFiltroCategoria('Trabalho', this)">💼 Trabalho</button>
+      <button onclick="mudarFiltroCategoria('Pessoal', this)">🏠 Pessoal</button>
+      <button onclick="mudarFiltroCategoria('Saúde', this)">💪 Saúde</button>
+      <button onclick="mudarFiltroCategoria('Lazer', this)">🎮 Lazer</button>
+    </div>
+
+    <!-- LISTA -->
+    <ul id="lista"></ul>
+    <p id="semTarefas" class="vazio" style="display:none;">Nenhuma tarefa encontrada 😴</p>
+
+    <!-- MARCAR TODAS / DESMARCAR TODAS -->
+    <div class="acoes">
+      <button onclick="limparConcluidas()">🧹 Limpar concluídas</button>
+      <button onclick="marcarTodas()">✔️ Marcar todas</button>
+      <button onclick="desmarcarTodas()">↩️ Desmarcar todas</button>
+      <button onclick="limparTudo()">🗑️ Apagar tudo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
